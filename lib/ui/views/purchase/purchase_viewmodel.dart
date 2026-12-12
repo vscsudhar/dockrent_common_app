@@ -1,0 +1,345 @@
+import 'dart:async';
+
+import 'package:dockrent_app/app/app.locator.dart';
+import 'package:dockrent_app/core/network/api_exception.dart';
+import 'package:dockrent_app/ui/views/masters/models/tax_rate_model.dart';
+import 'package:dockrent_app/ui/views/masters/services/masters_service.dart';
+import 'package:dockrent_app/ui/views/products/models/product_model.dart';
+import 'package:dockrent_app/ui/views/products/services/product_service.dart';
+import 'package:dockrent_app/ui/views/purchase/models/purchase_model.dart';
+import 'package:dockrent_app/ui/views/purchase/services/purchase_service.dart';
+import 'package:dockrent_app/ui/views/vendors/models/vendor_model.dart';
+import 'package:dockrent_app/ui/views/vendors/services/vendor_service.dart';
+import 'package:stacked/stacked.dart';
+
+class PurchaseViewModel extends BaseViewModel {
+  final PurchaseService _purchaseService;
+  final VendorService _vendorService;
+  final ProductService _productService;
+  final MastersService _mastersService;
+
+  PurchaseViewModel({
+    PurchaseService? purchaseService,
+    VendorService? vendorService,
+    ProductService? productService,
+    MastersService? mastersService,
+  })  : _purchaseService = purchaseService ?? locator<PurchaseService>(),
+        _vendorService = vendorService ?? locator<VendorService>(),
+        _productService = productService ?? locator<ProductService>(),
+        _mastersService = mastersService ?? locator<MastersService>();
+
+  List<PurchaseModel> _purchases = const [];
+  List<VendorModel> _vendors = const [];
+  List<ProductModel> _products = const [];
+  List<TaxRateModel> _taxRates = const [];
+
+  bool _isLoading = false;
+  bool _isLoadingOptions = false;
+  bool _isMutating = false;
+  String? _errorMessage;
+
+  String _searchQuery = '';
+  int? _vendorIdFilter;
+  String? _statusFilter;
+  String? _dateFromFilter;
+  String? _dateToFilter;
+
+  int _currentPage = 1;
+  int _lastPage = 1;
+  int _total = 0;
+  int _requestEpoch = 0;
+  int _optionsRequestEpoch = 0;
+  Timer? _searchDebounce;
+
+  List<PurchaseModel> get purchases => _purchases;
+  List<VendorModel> get vendors => _vendors;
+  List<ProductModel> get products => _products;
+  List<TaxRateModel> get taxRates => _taxRates;
+
+  bool get isLoading => _isLoading;
+  bool get isLoadingOptions => _isLoadingOptions;
+  bool get isMutating => _isMutating;
+  String? get errorMessage => _errorMessage;
+
+  String get searchQuery => _searchQuery;
+  int? get vendorIdFilter => _vendorIdFilter;
+  String? get statusFilter => _statusFilter;
+  String? get dateFromFilter => _dateFromFilter;
+  String? get dateToFilter => _dateToFilter;
+
+  int get currentPage => _currentPage;
+  int get lastPage => _lastPage;
+  int get total => _total;
+
+  bool get hasActiveFilters =>
+      _searchQuery.trim().isNotEmpty ||
+      _vendorIdFilter != null ||
+      _statusFilter != null ||
+      (_dateFromFilter != null && _dateFromFilter!.isNotEmpty) ||
+      (_dateToFilter != null && _dateToFilter!.isNotEmpty);
+
+  Future<void> init() async {
+    await Future.wait([
+      loadFormOptions(),
+      loadPurchases(page: 1),
+    ]);
+  }
+
+  Future<void> loadFormOptions() async {
+    final epoch = ++_optionsRequestEpoch;
+    _isLoadingOptions = true;
+    notifyListeners();
+
+    try {
+      final results = await Future.wait([
+        _vendorService.getVendors(isActive: true, perPage: 100),
+        _productService.getProducts(
+          isActive: true,
+          productType: 'product',
+          perPage: 100,
+        ),
+        _mastersService.getTaxRates(isActive: true, perPage: 100),
+      ]);
+
+      if (epoch != _optionsRequestEpoch) return;
+
+      _vendors = results[0].items as List<VendorModel>;
+      _products = (results[1].items as List<ProductModel>)
+          .where((p) => p.productType == 'product' && p.trackInventory)
+          .toList();
+      _taxRates = results[2].items as List<TaxRateModel>;
+    } catch (_) {
+      // Options load failures are handled gracefully when opening form.
+    } finally {
+      if (epoch == _optionsRequestEpoch) {
+        _isLoadingOptions = false;
+        notifyListeners();
+      }
+    }
+  }
+
+  Future<void> loadPurchases({int? page, bool force = false}) async {
+    if (_isLoading && !force) return;
+
+    final targetPage = page ?? _currentPage;
+    final epoch = ++_requestEpoch;
+
+    _isLoading = true;
+    _errorMessage = null;
+    notifyListeners();
+
+    try {
+      final result = await _purchaseService.getPurchases(
+        search: _searchQuery,
+        vendorId: _vendorIdFilter,
+        status: _statusFilter,
+        dateFrom: _dateFromFilter,
+        dateTo: _dateToFilter,
+        page: targetPage,
+      );
+
+      if (epoch != _requestEpoch) return;
+
+      _purchases = result.items;
+      _currentPage = result.meta.currentPage;
+      _lastPage = result.meta.lastPage;
+      _total = result.meta.total;
+    } on ApiException catch (e) {
+      if (epoch != _requestEpoch) return;
+      _errorMessage = e.message;
+    } catch (_) {
+      if (epoch != _requestEpoch) return;
+      _errorMessage = 'Failed to load purchases.';
+    } finally {
+      if (epoch == _requestEpoch) {
+        _isLoading = false;
+        notifyListeners();
+      }
+    }
+  }
+
+  void onSearchChanged(String value) {
+    _searchQuery = value;
+    _searchDebounce?.cancel();
+    _searchDebounce = Timer(const Duration(milliseconds: 350), () {
+      loadPurchases(page: 1, force: true);
+    });
+  }
+
+  Future<void> setVendorIdFilter(int? value) async {
+    if (_vendorIdFilter == value) return;
+    _vendorIdFilter = value;
+    await loadPurchases(page: 1, force: true);
+  }
+
+  Future<void> setStatusFilter(String? value) async {
+    if (_statusFilter == value) return;
+    _statusFilter = value;
+    await loadPurchases(page: 1, force: true);
+  }
+
+  Future<void> setDateRangeFilter({String? from, String? to}) async {
+    _dateFromFilter =
+        (from != null && from.trim().isNotEmpty) ? from.trim() : null;
+    _dateToFilter = (to != null && to.trim().isNotEmpty) ? to.trim() : null;
+    await loadPurchases(page: 1, force: true);
+  }
+
+  Future<void> clearFilters() async {
+    _searchDebounce?.cancel();
+    _searchQuery = '';
+    _vendorIdFilter = null;
+    _statusFilter = null;
+    _dateFromFilter = null;
+    _dateToFilter = null;
+    await loadPurchases(page: 1, force: true);
+  }
+
+  Future<PurchaseModel> fetchPurchaseDetail(int id) {
+    return _purchaseService.getPurchase(id);
+  }
+
+  Future<PurchaseModel> savePurchase({
+    int? id,
+    required int vendorId,
+    String? vendorInvoiceNumber,
+    required String purchaseDate,
+    String? dueDate,
+    String? discountType,
+    double discountValue = 0.0,
+    double additionalCharges = 0.0,
+    double roundOff = 0.0,
+    String? notes,
+    required List<PurchaseItemInput> items,
+  }) async {
+    if (_isMutating) {
+      throw StateError('Another operation is in progress.');
+    }
+
+    _isMutating = true;
+    notifyListeners();
+
+    try {
+      final saved = id == null
+          ? await _purchaseService.createPurchase(
+              vendorId: vendorId,
+              vendorInvoiceNumber: vendorInvoiceNumber,
+              purchaseDate: purchaseDate,
+              dueDate: dueDate,
+              discountType: discountType,
+              discountValue: discountValue,
+              additionalCharges: additionalCharges,
+              roundOff: roundOff,
+              notes: notes,
+              items: items,
+            )
+          : await _purchaseService.updatePurchase(
+              id,
+              vendorId: vendorId,
+              vendorInvoiceNumber: vendorInvoiceNumber,
+              purchaseDate: purchaseDate,
+              dueDate: dueDate,
+              discountType: discountType,
+              discountValue: discountValue,
+              additionalCharges: additionalCharges,
+              roundOff: roundOff,
+              notes: notes,
+              items: items,
+            );
+
+      await loadPurchases(page: id == null ? 1 : _currentPage, force: true);
+      return saved;
+    } finally {
+      _isMutating = false;
+      notifyListeners();
+    }
+  }
+
+  Future<String?> receivePurchase(PurchaseModel purchase) async {
+    if (_isMutating) return 'Another operation is in progress.';
+    _isMutating = true;
+    notifyListeners();
+
+    try {
+      await _purchaseService.receivePurchase(purchase.id);
+      await loadPurchases(force: true);
+      return null;
+    } on ApiException catch (e) {
+      return e.message;
+    } catch (_) {
+      return 'Failed to receive purchase.';
+    } finally {
+      _isMutating = false;
+      notifyListeners();
+    }
+  }
+
+  Future<String?> cancelPurchase(PurchaseModel purchase) async {
+    if (_isMutating) return 'Another operation is in progress.';
+    _isMutating = true;
+    notifyListeners();
+
+    try {
+      await _purchaseService.cancelPurchase(purchase.id);
+      await loadPurchases(force: true);
+      return null;
+    } on ApiException catch (e) {
+      return e.message;
+    } catch (_) {
+      return 'Failed to cancel purchase.';
+    } finally {
+      _isMutating = false;
+      notifyListeners();
+    }
+  }
+
+  Future<String?> deletePurchase(PurchaseModel purchase) async {
+    if (_isMutating) return 'Another operation is in progress.';
+    _isMutating = true;
+    notifyListeners();
+
+    try {
+      await _purchaseService.deletePurchase(purchase.id);
+      final nextPage = _purchases.length == 1 && _currentPage > 1
+          ? _currentPage - 1
+          : _currentPage;
+      await loadPurchases(page: nextPage, force: true);
+      return null;
+    } on ApiException catch (e) {
+      return e.message;
+    } catch (_) {
+      return 'Failed to delete purchase.';
+    } finally {
+      _isMutating = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> onCompanyChanged() async {
+    _searchDebounce?.cancel();
+    _requestEpoch++;
+    _purchases = const [];
+    _vendors = const [];
+    _products = const [];
+    _taxRates = const [];
+    _searchQuery = '';
+    _vendorIdFilter = null;
+    _statusFilter = null;
+    _dateFromFilter = null;
+    _dateToFilter = null;
+    _errorMessage = null;
+    _currentPage = 1;
+    _lastPage = 1;
+    _total = 0;
+    _isLoading = false;
+    notifyListeners();
+
+    await init();
+  }
+
+  @override
+  void dispose() {
+    _searchDebounce?.cancel();
+    super.dispose();
+  }
+}

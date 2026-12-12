@@ -1,0 +1,128 @@
+import 'package:dockrent_app/core/config/app_config.dart';
+import 'package:dockrent_app/core/network/api_client.dart';
+import 'package:dockrent_app/core/storage/preferences_service.dart';
+import 'package:dockrent_app/core/storage/secure_storage_service.dart';
+import 'package:dockrent_app/services/auth_service.dart';
+import 'package:dockrent_app/ui/views/customer/services/customer_service.dart';
+import 'package:dockrent_app/ui/views/masters/services/masters_service.dart';
+import 'package:dockrent_app/services/company_settings_store.dart';
+import 'package:dockrent_app/services/session_service.dart';
+import 'package:dockrent_app/services/theme_service.dart';
+import 'package:dockrent_app/ui/views/vendors/services/vendor_service.dart';
+import 'package:dockrent_app/ui/views/products/products_view.dart';
+import 'package:dockrent_app/ui/views/products/services/product_service.dart';
+import 'package:dockrent_app/ui/views/inventory/inventory_view.dart';
+import 'package:dockrent_app/ui/views/inventory/services/inventory_service.dart';
+import 'package:dockrent_app/ui/views/purchase/purchase_view.dart';
+import 'package:dockrent_app/ui/views/purchase/services/purchase_service.dart';
+import 'package:dockrent_app/ui/views/expense/expense_view.dart';
+import 'package:dockrent_app/ui/views/expense/services/expense_service.dart';
+import 'package:dockrent_app/ui/views/user_management/user_management_view.dart';
+import 'package:dockrent_app/ui/views/user_management/services/company_user_service.dart';
+import 'package:dockrent_app/ui/views/dc_challan/delivery_challan_view.dart';
+import 'package:dockrent_app/ui/views/dc_challan/services/delivery_challan_service.dart';
+import 'package:dockrent_app/ui/views/quotation/quotation_view.dart';
+import 'package:dockrent_app/ui/views/quotation/services/quotation_service.dart';
+import 'package:dockrent_app/ui/views/billing_pos/billing_pos_view.dart';
+import 'package:dockrent_app/ui/views/billing_pos/services/invoice_service.dart';
+import 'package:dockrent_app/ui/views/payment_management/payment_management_view.dart';
+import 'package:dockrent_app/ui/views/payment_management/services/payment_service.dart';
+import 'package:dockrent_app/ui/views/cash_bank/cash_bank_view.dart';
+import 'package:dockrent_app/ui/views/cash_bank/services/cash_bank_service.dart';
+import 'package:dockrent_app/ui/views/returns_management/returns_management_view.dart';
+import 'package:dockrent_app/ui/views/returns_management/services/returns_service.dart';
+import 'package:dockrent_app/ui/views/reports/reports_view.dart';
+import 'package:dockrent_app/ui/views/reports/services/reports_service.dart';
+import 'package:dockrent_app/ui/views/dashboard/dashboard_view.dart';
+import 'package:dockrent_app/ui/views/dashboard/services/dashboard_service.dart';
+import 'package:dockrent_app/ui/views/settings/settings_view.dart';
+import 'package:dockrent_app/ui/views/settings/services/settings_service.dart';
+import 'package:dockrent_app/ui/bottom_sheets/notice/notice_sheet.dart';
+import 'package:dockrent_app/ui/views/customer/customers_view.dart';
+import 'package:dockrent_app/ui/dialogs/info_alert/info_alert_dialog.dart';
+import 'package:dockrent_app/ui/views/vendors/vendors_view.dart';
+import 'package:dockrent_app/ui/views/company_selector/company_selector_view.dart';
+import 'package:dockrent_app/ui/views/home/home_view.dart';
+import 'package:dockrent_app/ui/views/login/login_view.dart';
+import 'package:dockrent_app/ui/views/masters/brands/brands_view.dart';
+import 'package:dockrent_app/ui/views/masters/payment_methods/payment_methods_view.dart';
+import 'package:dockrent_app/ui/views/masters/tax_rates/tax_rates_view.dart';
+import 'package:dockrent_app/ui/views/masters/units/units_view.dart';
+import 'package:dockrent_app/ui/views/masters/categories/categories_view.dart';
+import 'package:dockrent_app/ui/views/module_placeholder/module_placeholder_view.dart';
+import 'package:dockrent_app/ui/views/startup/startup_view.dart';
+import 'package:stacked/stacked_annotations.dart';
+import 'package:stacked_services/stacked_services.dart';
+// @stacked-import
+
+@StackedApp(
+  routes: [
+    MaterialRoute(page: HomeView),
+    MaterialRoute(page: StartupView),
+    MaterialRoute(page: LoginView),
+    MaterialRoute(page: CompanySelectorView),
+    MaterialRoute(page: ModulePlaceholderView),
+    MaterialRoute(page: CategoriesView),
+    MaterialRoute(page: UnitsView),
+    MaterialRoute(page: BrandsView),
+    MaterialRoute(page: TaxRatesView),
+    MaterialRoute(page: PaymentMethodsView),
+    MaterialRoute(page: CustomersView),
+    MaterialRoute(page: VendorsView),
+    MaterialRoute(page: ProductsView),
+    MaterialRoute(page: InventoryView),
+    MaterialRoute(page: PurchaseView),
+    MaterialRoute(page: ExpenseView),
+    MaterialRoute(page: UserManagementView),
+    MaterialRoute(page: DeliveryChallanView),
+    MaterialRoute(page: QuotationView),
+    MaterialRoute(page: BillingPosView),
+    MaterialRoute(page: PaymentManagementView),
+    MaterialRoute(page: CashBankView),
+    MaterialRoute(page: ReturnsManagementView),
+    MaterialRoute(page: ReportsView),
+    MaterialRoute(page: DashboardView),
+    MaterialRoute(page: SettingsView),
+    // @stacked-route
+  ],
+  dependencies: [
+    LazySingleton(classType: BottomSheetService),
+    LazySingleton(classType: DialogService),
+    LazySingleton(classType: NavigationService),
+    LazySingleton(classType: AppConfig),
+    LazySingleton(classType: SecureStorageService),
+    LazySingleton(classType: PreferencesService),
+    LazySingleton(classType: ApiClient),
+    LazySingleton(classType: ThemeService),
+    LazySingleton(classType: CompanySettingsStore),
+    LazySingleton(classType: AuthService),
+    LazySingleton(classType: SessionService),
+    LazySingleton(classType: MastersService),
+    LazySingleton(classType: CustomerService),
+    LazySingleton(classType: VendorService),
+    LazySingleton(classType: ProductService),
+    LazySingleton(classType: InventoryService),
+    LazySingleton(classType: PurchaseService),
+    LazySingleton(classType: ExpenseService),
+    LazySingleton(classType: CompanyUserService),
+    LazySingleton(classType: DeliveryChallanService),
+    LazySingleton(classType: QuotationService),
+    LazySingleton(classType: InvoiceService),
+    LazySingleton(classType: PaymentService),
+    LazySingleton(classType: CashBankService),
+    LazySingleton(classType: ReturnsService),
+    LazySingleton(classType: ReportsService),
+    LazySingleton(classType: DashboardService),
+    LazySingleton(classType: SettingsService),
+    // @stacked-service
+  ],
+  bottomsheets: [
+    StackedBottomsheet(classType: NoticeSheet),
+    // @stacked-bottom-sheet
+  ],
+  dialogs: [
+    StackedDialog(classType: InfoAlertDialog),
+    // @stacked-dialog
+  ],
+)
+class App {}
