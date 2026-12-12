@@ -50,10 +50,8 @@ class _InvoicePrintPreviewViewState extends State<InvoicePrintPreviewView> {
   String _selectedMode = 'a4';
   bool _isLaunching = false;
 
-  String get _apiFormat =>
-      _selectedMode == 'a4' ? 'a4' : 'thermal';
-  String get _paperWidth =>
-      _selectedMode == 'thermal_58' ? '58mm' : '80mm';
+  String get _apiFormat => _selectedMode == 'a4' ? 'a4' : 'thermal';
+  String get _paperWidth => _selectedMode == 'thermal_58' ? '58mm' : '80mm';
 
   Future<void> _openBackendDocument({required bool downloadPdf}) async {
     if (_isLaunching) return;
@@ -210,246 +208,252 @@ class _InvoicePrintPreviewViewState extends State<InvoicePrintPreviewView> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      if (logoUrl != null && logoUrl.startsWith('http')) ...[
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(6),
-                          child: Image.network(
-                            logoUrl,
-                            width: 48,
-                            height: 48,
-                            fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) =>
-                                const SizedBox.shrink(),
-                          ),
-                        ),
-                        horizontalSpaceSmall,
-                      ],
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              company?.name ?? 'DockRent Company',
-                              style: theme.textTheme.titleLarge?.copyWith(
-                                fontWeight: FontWeight.w700,
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          if (logoUrl != null &&
+                              logoUrl.startsWith('http')) ...[
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(6),
+                              child: Image.network(
+                                logoUrl,
+                                width: 48,
+                                height: 48,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) =>
+                                    const SizedBox.shrink(),
                               ),
                             ),
-                            if (company?.address != null &&
-                                company!.address!.isNotEmpty)
-                              Text(company.address!),
-                            if (company?.phone != null &&
-                                company!.phone!.isNotEmpty)
-                              Text('Phone: ${company.phone!}'),
-                            if (company?.email != null &&
-                                company!.email!.isNotEmpty)
-                              Text('Email: ${company.email!}'),
-                            if (company?.gstNumber != null &&
-                                company!.gstNumber!.isNotEmpty)
-                              Text('GSTIN: ${company.gstNumber!}'),
+                            horizontalSpaceSmall,
                           ],
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  company?.name ?? 'DockRent Company',
+                                  style: theme.textTheme.titleLarge?.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                  ),
+                                ),
+                                if (company?.address != null &&
+                                    company!.address!.isNotEmpty)
+                                  Text(company.address!),
+                                if (company?.phone != null &&
+                                    company!.phone!.isNotEmpty)
+                                  Text('Phone: ${company.phone!}'),
+                                if (company?.email != null &&
+                                    company!.email!.isNotEmpty)
+                                  Text('Email: ${company.email!}'),
+                                if (company?.gstNumber != null &&
+                                    company!.gstNumber!.isNotEmpty)
+                                  Text('GSTIN: ${company.gstNumber!}'),
+                              ],
+                            ),
+                          ),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                'TAX INVOICE',
+                                style: theme.textTheme.titleMedium?.copyWith(
+                                  fontWeight: FontWeight.w800,
+                                  color: colorScheme.primary,
+                                ),
+                              ),
+                              verticalSpaceTiny,
+                              Text('Invoice #: ${invoice.invoiceNumber}'),
+                              Text('Date: ${invoice.invoiceDate}'),
+                              if (invoice.dueDate != null &&
+                                  invoice.dueDate!.isNotEmpty)
+                                Text('Due Date: ${invoice.dueDate}'),
+                              Text('Status: ${invoice.statusLabel}'),
+                            ],
+                          ),
+                        ],
+                      ),
+                      verticalSpaceMedium,
+                      const Divider(),
+                      verticalSpaceSmall,
+                      Text(
+                        'Bill To',
+                        style: theme.textTheme.titleSmall?.copyWith(
+                          fontWeight: FontWeight.w700,
                         ),
                       ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.end,
+                      verticalSpaceTiny,
+                      Text(invoice.displayCustomerName),
+                      if (invoice.customerPhone != null &&
+                          invoice.customerPhone!.isNotEmpty)
+                        Text('Phone: ${invoice.customerPhone!}'),
+                      if (invoice.customerEmail != null &&
+                          invoice.customerEmail!.isNotEmpty)
+                        Text('Email: ${invoice.customerEmail!}'),
+                      if (invoice.billingAddress != null &&
+                          invoice.billingAddress!.isNotEmpty)
+                        Text('Billing: ${invoice.billingAddress!}'),
+                      if (invoice.shippingAddress != null &&
+                          invoice.shippingAddress!.isNotEmpty)
+                        Text('Shipping: ${invoice.shippingAddress!}'),
+                      verticalSpaceMedium,
+                      Table(
+                        border:
+                            TableBorder.all(color: colorScheme.outlineVariant),
+                        columnWidths: const {
+                          0: FlexColumnWidth(0.5),
+                          1: FlexColumnWidth(2.4),
+                          2: FlexColumnWidth(1.0),
+                          3: FlexColumnWidth(0.9),
+                          4: FlexColumnWidth(0.9),
+                          5: FlexColumnWidth(1.0),
+                        },
                         children: [
-                          Text(
-                            'TAX INVOICE',
-                            style: theme.textTheme.titleMedium?.copyWith(
-                              fontWeight: FontWeight.w800,
-                              color: colorScheme.primary,
+                          TableRow(
+                            decoration: BoxDecoration(
+                              color: colorScheme.surfaceContainerHighest,
                             ),
+                            children: const [
+                              _HeaderCell('#'),
+                              _HeaderCell('Item / Description'),
+                              _HeaderCell('Qty'),
+                              _HeaderCell('Rate'),
+                              _HeaderCell('GST'),
+                              _HeaderCell('Total'),
+                            ],
                           ),
-                          verticalSpaceTiny,
-                          Text('Invoice #: ${invoice.invoiceNumber}'),
-                          Text('Date: ${invoice.invoiceDate}'),
-                          if (invoice.dueDate != null &&
-                              invoice.dueDate!.isNotEmpty)
-                            Text('Due Date: ${invoice.dueDate}'),
-                          Text('Status: ${invoice.statusLabel}'),
+                          ...List.generate(invoice.items.length, (index) {
+                            final item = invoice.items[index];
+                            return TableRow(
+                              children: [
+                                _BodyCell('${index + 1}'),
+                                _BodyCell(item.description),
+                                _BodyCell(
+                                  '${item.formattedQuantity} ${item.displayUnit}',
+                                ),
+                                _BodyCell(item.formattedUnitPrice),
+                                _BodyCell(
+                                  '${item.taxPercentage.toStringAsFixed(0)}% (${item.formattedTaxAmount})',
+                                ),
+                                _BodyCell(item.formattedLineTotal),
+                              ],
+                            );
+                          }),
                         ],
                       ),
-                    ],
-                  ),
-                  verticalSpaceMedium,
-                  const Divider(),
-                  verticalSpaceSmall,
-                  Text(
-                    'Bill To',
-                    style: theme.textTheme.titleSmall?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                  verticalSpaceTiny,
-                  Text(invoice.displayCustomerName),
-                  if (invoice.customerPhone != null &&
-                      invoice.customerPhone!.isNotEmpty)
-                    Text('Phone: ${invoice.customerPhone!}'),
-                  if (invoice.customerEmail != null &&
-                      invoice.customerEmail!.isNotEmpty)
-                    Text('Email: ${invoice.customerEmail!}'),
-                  if (invoice.billingAddress != null &&
-                      invoice.billingAddress!.isNotEmpty)
-                    Text('Billing: ${invoice.billingAddress!}'),
-                  if (invoice.shippingAddress != null &&
-                      invoice.shippingAddress!.isNotEmpty)
-                    Text('Shipping: ${invoice.shippingAddress!}'),
-                  verticalSpaceMedium,
-                  Table(
-                    border: TableBorder.all(color: colorScheme.outlineVariant),
-                    columnWidths: const {
-                      0: FlexColumnWidth(0.5),
-                      1: FlexColumnWidth(2.4),
-                      2: FlexColumnWidth(1.0),
-                      3: FlexColumnWidth(0.9),
-                      4: FlexColumnWidth(0.9),
-                      5: FlexColumnWidth(1.0),
-                    },
-                    children: [
-                      TableRow(
-                        decoration: BoxDecoration(
-                          color: colorScheme.surfaceContainerHighest,
+                      verticalSpaceMedium,
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: ConstrainedBox(
+                          constraints: const BoxConstraints(maxWidth: 300),
+                          child: Column(
+                            children: [
+                              _SummaryRow(
+                                  'Subtotal', invoice.formattedSubtotal),
+                              if (invoice.itemDiscountAmount > 0)
+                                _SummaryRow(
+                                  'Item Discount',
+                                  '-${invoice.formattedItemDiscountAmount}',
+                                ),
+                              if (invoice.invoiceDiscountAmount > 0)
+                                _SummaryRow(
+                                  'Invoice Discount',
+                                  '-${invoice.formattedInvoiceDiscountAmount}',
+                                ),
+                              _SummaryRow(
+                                  'Tax (GST)', invoice.formattedTaxAmount),
+                              if (invoice.roundOff != 0)
+                                _SummaryRow(
+                                    'Round Off', invoice.formattedRoundOff),
+                              const Divider(),
+                              _SummaryRow(
+                                'Grand Total',
+                                invoice.formattedGrandTotal,
+                                isBold: true,
+                              ),
+                              _SummaryRow('Paid', invoice.formattedPaidAmount),
+                              _SummaryRow(
+                                'Balance',
+                                invoice.formattedBalanceAmount,
+                                isBold: true,
+                              ),
+                            ],
+                          ),
                         ),
-                        children: const [
-                          _HeaderCell('#'),
-                          _HeaderCell('Item / Description'),
-                          _HeaderCell('Qty'),
-                          _HeaderCell('Rate'),
-                          _HeaderCell('GST'),
-                          _HeaderCell('Total'),
-                        ],
                       ),
-                      ...List.generate(invoice.items.length, (index) {
-                        final item = invoice.items[index];
-                        return TableRow(
-                          children: [
-                            _BodyCell('${index + 1}'),
-                            _BodyCell(item.description),
-                            _BodyCell(
-                              '${item.formattedQuantity} ${item.displayUnit}',
-                            ),
-                            _BodyCell(item.formattedUnitPrice),
-                            _BodyCell(
-                              '${item.taxPercentage.toStringAsFixed(0)}% (${item.formattedTaxAmount})',
-                            ),
-                            _BodyCell(item.formattedLineTotal),
-                          ],
-                        );
-                      }),
-                    ],
-                  ),
-                  verticalSpaceMedium,
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 300),
-                      child: Column(
+                      if (invoice.payments.isNotEmpty) ...[
+                        verticalSpaceMedium,
+                        Text(
+                          'Payments Recorded',
+                          style: theme.textTheme.titleSmall?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        verticalSpaceTiny,
+                        ...invoice.payments.map(
+                          (p) => Text(
+                            '${p.paymentDate} • ${p.paymentMethodName}: ${p.formattedAmount}'
+                            '${p.referenceNumber != null ? ' (Ref: ${p.referenceNumber})' : ''}',
+                          ),
+                        ),
+                      ],
+                      if (invoice.notes != null &&
+                          invoice.notes!.isNotEmpty) ...[
+                        verticalSpaceSmall,
+                        Text(
+                          'Notes: ${invoice.notes!}',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                      if (invoice.termsAndConditions != null &&
+                          invoice.termsAndConditions!.isNotEmpty) ...[
+                        verticalSpaceTiny,
+                        Text(
+                          'Terms: ${invoice.termsAndConditions!}',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ],
+                      verticalSpaceLarge,
+                      Row(
                         children: [
-                          _SummaryRow('Subtotal', invoice.formattedSubtotal),
-                          if (invoice.itemDiscountAmount > 0)
-                            _SummaryRow(
-                              'Item Discount',
-                              '-${invoice.formattedItemDiscountAmount}',
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(height: 36),
+                                Container(
+                                  height: 1,
+                                  width: 180,
+                                  color: colorScheme.outline,
+                                ),
+                                const SizedBox(height: 4),
+                                const Text('Customer Signature'),
+                              ],
                             ),
-                          if (invoice.invoiceDiscountAmount > 0)
-                            _SummaryRow(
-                              'Invoice Discount',
-                              '-${invoice.formattedInvoiceDiscountAmount}',
-                            ),
-                          _SummaryRow('Tax (GST)', invoice.formattedTaxAmount),
-                          if (invoice.roundOff != 0)
-                            _SummaryRow('Round Off', invoice.formattedRoundOff),
-                          const Divider(),
-                          _SummaryRow(
-                            'Grand Total',
-                            invoice.formattedGrandTotal,
-                            isBold: true,
                           ),
-                          _SummaryRow('Paid', invoice.formattedPaidAmount),
-                          _SummaryRow(
-                            'Balance',
-                            invoice.formattedBalanceAmount,
-                            isBold: true,
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                const SizedBox(height: 36),
+                                Container(
+                                  height: 1,
+                                  width: 180,
+                                  color: colorScheme.outline,
+                                ),
+                                const SizedBox(height: 4),
+                                const Text('Authorized Signatory'),
+                              ],
+                            ),
                           ),
                         ],
                       ),
-                    ),
-                  ),
-                  if (invoice.payments.isNotEmpty) ...[
-                    verticalSpaceMedium,
-                    Text(
-                      'Payments Recorded',
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    verticalSpaceTiny,
-                    ...invoice.payments.map(
-                      (p) => Text(
-                        '${p.paymentDate} • ${p.paymentMethodName}: ${p.formattedAmount}'
-                        '${p.referenceNumber != null ? ' (Ref: ${p.referenceNumber})' : ''}',
-                      ),
-                    ),
-                  ],
-                  if (invoice.notes != null && invoice.notes!.isNotEmpty) ...[
-                    verticalSpaceSmall,
-                    Text(
-                      'Notes: ${invoice.notes!}',
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ],
-                  if (invoice.termsAndConditions != null &&
-                      invoice.termsAndConditions!.isNotEmpty) ...[
-                    verticalSpaceTiny,
-                    Text(
-                      'Terms: ${invoice.termsAndConditions!}',
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ],
-                  verticalSpaceLarge,
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const SizedBox(height: 36),
-                            Container(
-                              height: 1,
-                              width: 180,
-                              color: colorScheme.outline,
-                            ),
-                            const SizedBox(height: 4),
-                            const Text('Customer Signature'),
-                          ],
-                        ),
-                      ),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            const SizedBox(height: 36),
-                            Container(
-                              height: 1,
-                              width: 180,
-                              color: colorScheme.outline,
-                            ),
-                            const SizedBox(height: 4),
-                            const Text('Authorized Signatory'),
-                          ],
-                        ),
-                      ),
                     ],
                   ),
-                  ],
                 ),
               ),
             ),
           ),
         ),
-      ),
       ],
     );
   }

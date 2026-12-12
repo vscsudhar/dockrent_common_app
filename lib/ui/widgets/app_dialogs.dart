@@ -656,7 +656,8 @@ class _SelectionDialogState<T> extends State<_SelectionDialog<T>> {
                   final selected = item.value == widget.selectedValue;
                   return ListTile(
                     selected: selected,
-                    selectedTileColor: cs.primaryContainer.withValues(alpha: 0.45),
+                    selectedTileColor:
+                        cs.primaryContainer.withValues(alpha: 0.45),
                     shape: RoundedRectangleBorder(
                       borderRadius: AppRadius.mdAll,
                     ),
@@ -673,9 +674,8 @@ class _SelectionDialogState<T> extends State<_SelectionDialog<T>> {
                             selected ? FontWeight.w700 : FontWeight.w500,
                       ),
                     ),
-                    subtitle: item.subtitle != null
-                        ? Text(item.subtitle!)
-                        : null,
+                    subtitle:
+                        item.subtitle != null ? Text(item.subtitle!) : null,
                     trailing: selected
                         ? Icon(Icons.check_circle_rounded, color: cs.primary)
                         : null,

@@ -11,13 +11,13 @@ import 'package:dockrent_app/ui/views/billing_pos/billing_pos_view.dart'
     as _i21;
 import 'package:dockrent_app/ui/views/cash_bank/cash_bank_view.dart' as _i23;
 import 'package:dockrent_app/ui/views/cash_bank/cash_bank_viewmodel.dart'
-    as _i29;
+    as _i30;
 import 'package:dockrent_app/ui/views/company_selector/company_selector_view.dart'
     as _i5;
 import 'package:dockrent_app/ui/views/customer/customers_view.dart' as _i12;
 import 'package:dockrent_app/ui/views/dashboard/dashboard_view.dart' as _i26;
 import 'package:dockrent_app/ui/views/dashboard/dashboard_viewmodel.dart'
-    as _i32;
+    as _i33;
 import 'package:dockrent_app/ui/views/dc_challan/delivery_challan_view.dart'
     as _i19;
 import 'package:dockrent_app/ui/views/expense/expense_view.dart' as _i17;
@@ -40,21 +40,22 @@ import 'package:dockrent_app/ui/views/products/products_view.dart' as _i14;
 import 'package:dockrent_app/ui/views/purchase/purchase_view.dart' as _i16;
 import 'package:dockrent_app/ui/views/quotation/quotation_view.dart' as _i20;
 import 'package:dockrent_app/ui/views/reports/reports_view.dart' as _i25;
-import 'package:dockrent_app/ui/views/reports/reports_viewmodel.dart' as _i31;
+import 'package:dockrent_app/ui/views/reports/reports_viewmodel.dart' as _i32;
 import 'package:dockrent_app/ui/views/returns_management/returns_management_view.dart'
     as _i24;
 import 'package:dockrent_app/ui/views/returns_management/returns_management_viewmodel.dart'
-    as _i30;
+    as _i31;
 import 'package:dockrent_app/ui/views/settings/settings_view.dart' as _i27;
-import 'package:dockrent_app/ui/views/settings/settings_viewmodel.dart' as _i33;
+import 'package:dockrent_app/ui/views/settings/settings_viewmodel.dart' as _i34;
 import 'package:dockrent_app/ui/views/startup/startup_view.dart' as _i3;
 import 'package:dockrent_app/ui/views/user_management/user_management_view.dart'
     as _i18;
 import 'package:dockrent_app/ui/views/vendors/vendors_view.dart' as _i13;
+import 'package:flutter/foundation.dart' as _i29;
 import 'package:flutter/material.dart' as _i28;
 import 'package:flutter/material.dart';
 import 'package:stacked/stacked.dart' as _i1;
-import 'package:stacked_services/stacked_services.dart' as _i34;
+import 'package:stacked_services/stacked_services.dart' as _i35;
 
 class Routes {
   static const homeView = '/home-view';
@@ -499,7 +500,7 @@ class StackedRouter extends _i1.RouterBase {
 class HomeViewArguments {
   const HomeViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -521,7 +522,7 @@ class HomeViewArguments {
 class StartupViewArguments {
   const StartupViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -543,7 +544,7 @@ class StartupViewArguments {
 class LoginViewArguments {
   const LoginViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -565,7 +566,7 @@ class LoginViewArguments {
 class CompanySelectorViewArguments {
   const CompanySelectorViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -591,7 +592,7 @@ class ModulePlaceholderViewArguments {
     required this.moduleKey,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   final String title;
 
@@ -619,7 +620,7 @@ class ModulePlaceholderViewArguments {
 class CategoriesViewArguments {
   const CategoriesViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -641,7 +642,7 @@ class CategoriesViewArguments {
 class UnitsViewArguments {
   const UnitsViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -663,7 +664,7 @@ class UnitsViewArguments {
 class BrandsViewArguments {
   const BrandsViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -685,7 +686,7 @@ class BrandsViewArguments {
 class TaxRatesViewArguments {
   const TaxRatesViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -707,7 +708,7 @@ class TaxRatesViewArguments {
 class PaymentMethodsViewArguments {
   const PaymentMethodsViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -729,7 +730,7 @@ class PaymentMethodsViewArguments {
 class CustomersViewArguments {
   const CustomersViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -751,7 +752,7 @@ class CustomersViewArguments {
 class VendorsViewArguments {
   const VendorsViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -773,7 +774,7 @@ class VendorsViewArguments {
 class ProductsViewArguments {
   const ProductsViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -795,7 +796,7 @@ class ProductsViewArguments {
 class InventoryViewArguments {
   const InventoryViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -817,7 +818,7 @@ class InventoryViewArguments {
 class PurchaseViewArguments {
   const PurchaseViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -839,7 +840,7 @@ class PurchaseViewArguments {
 class ExpenseViewArguments {
   const ExpenseViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -861,7 +862,7 @@ class ExpenseViewArguments {
 class UserManagementViewArguments {
   const UserManagementViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -883,7 +884,7 @@ class UserManagementViewArguments {
 class DeliveryChallanViewArguments {
   const DeliveryChallanViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -905,7 +906,7 @@ class DeliveryChallanViewArguments {
 class QuotationViewArguments {
   const QuotationViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -930,7 +931,7 @@ class BillingPosViewArguments {
     this.initialPosMode = false,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   final bool initialPosMode;
 
@@ -954,7 +955,7 @@ class BillingPosViewArguments {
 class PaymentManagementViewArguments {
   const PaymentManagementViewArguments({this.key});
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
   @override
   String toString() {
@@ -979,9 +980,9 @@ class CashBankViewArguments {
     this.viewModel,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
-  final _i29.CashBankViewModel? viewModel;
+  final _i30.CashBankViewModel? viewModel;
 
   @override
   String toString() {
@@ -1006,9 +1007,9 @@ class ReturnsManagementViewArguments {
     this.viewModel,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
-  final _i30.ReturnsManagementViewModel? viewModel;
+  final _i31.ReturnsManagementViewModel? viewModel;
 
   @override
   String toString() {
@@ -1033,9 +1034,9 @@ class ReportsViewArguments {
     this.viewModel,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
-  final _i31.ReportsViewModel? viewModel;
+  final _i32.ReportsViewModel? viewModel;
 
   @override
   String toString() {
@@ -1060,9 +1061,9 @@ class DashboardViewArguments {
     this.viewModel,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
-  final _i32.DashboardViewModel? viewModel;
+  final _i33.DashboardViewModel? viewModel;
 
   @override
   String toString() {
@@ -1087,9 +1088,9 @@ class SettingsViewArguments {
     this.viewModel,
   });
 
-  final _i28.Key? key;
+  final _i29.Key? key;
 
-  final _i33.SettingsViewModel? viewModel;
+  final _i34.SettingsViewModel? viewModel;
 
   @override
   String toString() {
@@ -1108,9 +1109,9 @@ class SettingsViewArguments {
   }
 }
 
-extension NavigatorStateExtension on _i34.NavigationService {
+extension NavigatorStateExtension on _i35.NavigationService {
   Future<dynamic> navigateToHomeView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1126,7 +1127,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToStartupView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1142,7 +1143,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToLoginView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1158,7 +1159,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToCompanySelectorView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1174,7 +1175,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToModulePlaceholderView({
-    _i28.Key? key,
+    _i29.Key? key,
     required String title,
     required String moduleKey,
     int? routerId,
@@ -1193,7 +1194,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToCategoriesView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1209,7 +1210,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToUnitsView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1225,7 +1226,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToBrandsView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1241,7 +1242,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToTaxRatesView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1257,7 +1258,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToPaymentMethodsView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1273,7 +1274,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToCustomersView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1289,7 +1290,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToVendorsView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1305,7 +1306,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToProductsView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1321,7 +1322,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToInventoryView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1337,7 +1338,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToPurchaseView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1353,7 +1354,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToExpenseView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1369,7 +1370,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToUserManagementView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1385,7 +1386,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToDeliveryChallanView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1401,7 +1402,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToQuotationView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1417,7 +1418,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToBillingPosView({
-    _i28.Key? key,
+    _i29.Key? key,
     bool initialPosMode = false,
     int? routerId,
     bool preventDuplicates = true,
@@ -1435,7 +1436,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToPaymentManagementView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1451,8 +1452,8 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToCashBankView({
-    _i28.Key? key,
-    _i29.CashBankViewModel? viewModel,
+    _i29.Key? key,
+    _i30.CashBankViewModel? viewModel,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1468,8 +1469,8 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToReturnsManagementView({
-    _i28.Key? key,
-    _i30.ReturnsManagementViewModel? viewModel,
+    _i29.Key? key,
+    _i31.ReturnsManagementViewModel? viewModel,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1486,8 +1487,8 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToReportsView({
-    _i28.Key? key,
-    _i31.ReportsViewModel? viewModel,
+    _i29.Key? key,
+    _i32.ReportsViewModel? viewModel,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1503,8 +1504,8 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToDashboardView({
-    _i28.Key? key,
-    _i32.DashboardViewModel? viewModel,
+    _i29.Key? key,
+    _i33.DashboardViewModel? viewModel,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1520,8 +1521,8 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> navigateToSettingsView({
-    _i28.Key? key,
-    _i33.SettingsViewModel? viewModel,
+    _i29.Key? key,
+    _i34.SettingsViewModel? viewModel,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1537,7 +1538,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithHomeView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1553,7 +1554,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithStartupView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1569,7 +1570,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithLoginView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1585,7 +1586,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithCompanySelectorView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1601,7 +1602,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithModulePlaceholderView({
-    _i28.Key? key,
+    _i29.Key? key,
     required String title,
     required String moduleKey,
     int? routerId,
@@ -1620,7 +1621,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithCategoriesView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1636,7 +1637,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithUnitsView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1652,7 +1653,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithBrandsView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1668,7 +1669,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithTaxRatesView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1684,7 +1685,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithPaymentMethodsView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1700,7 +1701,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithCustomersView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1716,7 +1717,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithVendorsView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1732,7 +1733,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithProductsView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1748,7 +1749,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithInventoryView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1764,7 +1765,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithPurchaseView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1780,7 +1781,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithExpenseView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1796,7 +1797,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithUserManagementView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1812,7 +1813,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithDeliveryChallanView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1828,7 +1829,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithQuotationView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1844,7 +1845,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithBillingPosView({
-    _i28.Key? key,
+    _i29.Key? key,
     bool initialPosMode = false,
     int? routerId,
     bool preventDuplicates = true,
@@ -1862,7 +1863,7 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithPaymentManagementView({
-    _i28.Key? key,
+    _i29.Key? key,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1878,8 +1879,8 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithCashBankView({
-    _i28.Key? key,
-    _i29.CashBankViewModel? viewModel,
+    _i29.Key? key,
+    _i30.CashBankViewModel? viewModel,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1895,8 +1896,8 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithReturnsManagementView({
-    _i28.Key? key,
-    _i30.ReturnsManagementViewModel? viewModel,
+    _i29.Key? key,
+    _i31.ReturnsManagementViewModel? viewModel,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1913,8 +1914,8 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithReportsView({
-    _i28.Key? key,
-    _i31.ReportsViewModel? viewModel,
+    _i29.Key? key,
+    _i32.ReportsViewModel? viewModel,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1930,8 +1931,8 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithDashboardView({
-    _i28.Key? key,
-    _i32.DashboardViewModel? viewModel,
+    _i29.Key? key,
+    _i33.DashboardViewModel? viewModel,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,
@@ -1947,8 +1948,8 @@ extension NavigatorStateExtension on _i34.NavigationService {
   }
 
   Future<dynamic> replaceWithSettingsView({
-    _i28.Key? key,
-    _i33.SettingsViewModel? viewModel,
+    _i29.Key? key,
+    _i34.SettingsViewModel? viewModel,
     int? routerId,
     bool preventDuplicates = true,
     Map<String, String>? parameters,

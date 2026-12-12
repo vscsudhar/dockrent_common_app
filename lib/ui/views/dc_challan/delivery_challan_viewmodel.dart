@@ -50,7 +50,8 @@ class DeliveryChallanViewModel extends BaseViewModel {
   int get selectedCount => _selectedIds.length;
   bool isSelected(int id) => _selectedIds.contains(id);
   bool get allPageSelected =>
-      _challans.isNotEmpty && _challans.every((c) => _selectedIds.contains(c.id));
+      _challans.isNotEmpty &&
+      _challans.every((c) => _selectedIds.contains(c.id));
 
   void toggleSelection(int id) {
     if (_selectedIds.contains(id)) {

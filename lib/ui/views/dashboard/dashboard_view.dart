@@ -106,8 +106,9 @@ class DashboardView extends StackedView<DashboardViewModel> {
         ? '${exp.day.toString().padLeft(2, '0')}/${exp.month.toString().padLeft(2, '0')}/${exp.year}'
         : null;
     final isExpired = company.isPlanExpired;
-    final isExpiringSoon =
-        !isExpired && company.daysRemaining != null && company.daysRemaining! <= 7;
+    final isExpiringSoon = !isExpired &&
+        company.daysRemaining != null &&
+        company.daysRemaining! <= 7;
 
     final Color accent = isExpired
         ? colorScheme.error
@@ -384,18 +385,12 @@ class DashboardView extends StackedView<DashboardViewModel> {
 
     final (Color gradStart, Color gradEnd)? gradient = switch (spec.label) {
       "Today's Sales" => (const Color(0xFF059669), const Color(0xFF0D9488)),
-      "Today's Purchases" => (
-          const Color(0xFF2563EB),
-          const Color(0xFF0891B2)
-        ),
+      "Today's Purchases" => (const Color(0xFF2563EB), const Color(0xFF0891B2)),
       "Today's Collections" => (
           const Color(0xFF4F46E5),
           const Color(0xFF7C3AED)
         ),
-      "Today's Expenses" => (
-          const Color(0xFFEA580C),
-          const Color(0xFFE11D48)
-        ),
+      "Today's Expenses" => (const Color(0xFFEA580C), const Color(0xFFE11D48)),
       _ => null,
     };
 

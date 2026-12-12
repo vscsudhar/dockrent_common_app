@@ -87,8 +87,8 @@ class _ExpenseViewState extends State<ExpenseView> {
                         : () async {
                             final name = nameCtrl.text.trim();
                             if (name.isEmpty) {
-                              setDialogState(
-                                  () => errorText = 'Category name is required.');
+                              setDialogState(() =>
+                                  errorText = 'Category name is required.');
                               return;
                             }
                             setDialogState(() {

@@ -1,7 +1,7 @@
 class AppConfig {
   static const String _envApiBaseUrl = String.fromEnvironment(
     'API_BASE_URL',
-    defaultValue: 'http://192.168.0.174:8001/api/v1',
+    defaultValue: 'https://dockrent-api.ethiodeploy.app/api/v1',
   );
 
   static const Duration defaultConnectTimeout = Duration(seconds: 15);

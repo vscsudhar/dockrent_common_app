@@ -172,7 +172,8 @@ class AppSidebar extends StatelessWidget {
         ),
         borderRadius: AppRadius.smAll,
       ),
-      child: const Icon(Icons.storefront_rounded, color: Colors.white, size: 19),
+      child:
+          const Icon(Icons.storefront_rounded, color: Colors.white, size: 19),
     );
   }
 

@@ -100,8 +100,8 @@ class SemanticStatusBadge extends StatelessWidget {
         ? '-'
         : pretty
             .split(' ')
-            .map((w) =>
-                w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}')
+            .map(
+                (w) => w.isEmpty ? w : '${w[0].toUpperCase()}${w.substring(1)}')
             .join(' ');
     return SemanticStatusBadge(label: titleCased, color: color);
   }

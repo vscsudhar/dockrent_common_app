@@ -195,7 +195,8 @@ class _AppGradientStatCardState extends State<AppGradientStatCard> {
         borderRadius: AppRadius.lgAll,
         boxShadow: [
           BoxShadow(
-            color: widget.primaryColor.withValues(alpha: _hovered ? 0.34 : 0.22),
+            color:
+                widget.primaryColor.withValues(alpha: _hovered ? 0.34 : 0.22),
             blurRadius: _hovered ? 18 : 12,
             offset: const Offset(0, 6),
           ),
@@ -231,10 +232,11 @@ class _AppGradientStatCardState extends State<AppGradientStatCard> {
                         widget.label,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                              color: Colors.white.withValues(alpha: 0.90),
-                              fontWeight: FontWeight.w600,
-                            ),
+                        style:
+                            Theme.of(context).textTheme.labelMedium?.copyWith(
+                                  color: Colors.white.withValues(alpha: 0.90),
+                                  fontWeight: FontWeight.w600,
+                                ),
                       ),
                     ),
                   ],

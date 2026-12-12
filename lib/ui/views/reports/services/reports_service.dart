@@ -425,7 +425,9 @@ class ReportsService {
     final params = <String, dynamic>{
       ...filter.toQueryParameters(),
       'report': report,
-    }..remove('page')..remove('per_page');
+    }
+      ..remove('page')
+      ..remove('per_page');
 
     final res = await _apiClient.get<Map<String, dynamic>>(
       '/reports/export-url',

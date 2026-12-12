@@ -82,6 +82,7 @@ class QuotationViewModel extends BaseViewModel {
     _selectedIds.clear();
     notifyListeners();
   }
+
   int _currentPage = 1;
   int _lastPage = 1;
   int _total = 0;

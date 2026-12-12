@@ -59,7 +59,8 @@ class _DocumentPrintDialogState extends State<DocumentPrintDialog> {
   String get _format => _selectedMode == 'a4' ? 'a4' : 'thermal';
   String get _paperWidth => _selectedMode == 'thermal_58' ? '58mm' : '80mm';
 
-  Future<void> _launchAction({required bool downloadPdf, bool previewOnly = false}) async {
+  Future<void> _launchAction(
+      {required bool downloadPdf, bool previewOnly = false}) async {
     if (_isWorking) return;
     setState(() => _isWorking = true);
     try {
@@ -83,7 +84,8 @@ class _DocumentPrintDialogState extends State<DocumentPrintDialog> {
       }
 
       if (target.isEmpty) {
-        if (mounted) AppToast.error(context, 'Document URL could not be generated.');
+        if (mounted)
+          AppToast.error(context, 'Document URL could not be generated.');
         return;
       }
 
@@ -138,7 +140,8 @@ class _DocumentPrintDialogState extends State<DocumentPrintDialog> {
           label: const Text('Download PDF'),
         ),
         FilledButton.icon(
-          onPressed: _isWorking ? null : () => _launchAction(downloadPdf: false),
+          onPressed:
+              _isWorking ? null : () => _launchAction(downloadPdf: false),
           icon: const Icon(Icons.print_outlined, size: 17),
           label: const Text('Print'),
         ),

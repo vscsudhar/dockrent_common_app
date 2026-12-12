@@ -471,13 +471,12 @@ class _ExpenseFormViewState extends State<ExpenseFormView> {
                                     onPressed: _isSaving
                                         ? null
                                         : () async {
-                                            final created =
-                                                await widget.onCreateCategory!(
-                                                    context);
+                                            final created = await widget
+                                                .onCreateCategory!(context);
                                             if (created != null && mounted) {
                                               setState(() {
-                                                if (!_categories.any(
-                                                    (c) => c.id == created.id)) {
+                                                if (!_categories.any((c) =>
+                                                    c.id == created.id)) {
                                                   _categories.add(created);
                                                 }
                                                 _categoryId = created.id;

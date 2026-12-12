@@ -695,7 +695,9 @@ class _BillingPosViewState extends State<BillingPosView> {
                               DataCell(Text(inv.formattedPaidAmount)),
                               DataCell(Text(inv.formattedBalanceAmount)),
                               DataCell(
-                                (inv.isDraft || inv.isIssued || inv.isPartiallyPaid)
+                                (inv.isDraft ||
+                                        inv.isIssued ||
+                                        inv.isPartiallyPaid)
                                     ? PopupMenuButton<String>(
                                         tooltip: 'Change status',
                                         enabled: !viewModel.isMutating,

@@ -187,8 +187,7 @@ class _PosWorkspaceViewState extends State<PosWorkspaceView> {
             child: const Text('Cancel'),
           ),
           FilledButton(
-            onPressed: () =>
-                Navigator.of(ctx).pop(refController.text.trim()),
+            onPressed: () => Navigator.of(ctx).pop(refController.text.trim()),
             child: const Text('Hold Cart'),
           ),
         ],
@@ -269,31 +268,31 @@ class _PosWorkspaceViewState extends State<PosWorkspaceView> {
                           },
                           child: const Text('Resume'),
                         ),
-                          IconButton(
-                            tooltip: 'Delete Held Cart',
-                            onPressed: () async {
-                              final confirmed = await ConfirmDeleteDialog.show(
-                                dialogContext,
-                                title: 'Remove Held Cart',
-                                message:
-                                    'Discard held cart "${cart.displayLabel}"?',
-                              );
-                              if (!confirmed) return;
-                              await widget.viewModel.deleteHeldCart(cart.id);
-                              if (dialogContext.mounted) {
-                                Navigator.of(dialogContext).pop();
-                              }
-                            },
-                            icon: Icon(
-                              Icons.delete_outline,
-                              color: Theme.of(context).colorScheme.error,
-                            ),
+                        IconButton(
+                          tooltip: 'Delete Held Cart',
+                          onPressed: () async {
+                            final confirmed = await ConfirmDeleteDialog.show(
+                              dialogContext,
+                              title: 'Remove Held Cart',
+                              message:
+                                  'Discard held cart "${cart.displayLabel}"?',
+                            );
+                            if (!confirmed) return;
+                            await widget.viewModel.deleteHeldCart(cart.id);
+                            if (dialogContext.mounted) {
+                              Navigator.of(dialogContext).pop();
+                            }
+                          },
+                          icon: Icon(
+                            Icons.delete_outline,
+                            color: Theme.of(context).colorScheme.error,
                           ),
-                        ],
-                      ),
-                    );
-                  },
-                ),
+                        ),
+                      ],
+                    ),
+                  );
+                },
+              ),
       ),
     );
   }

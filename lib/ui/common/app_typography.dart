@@ -26,10 +26,10 @@ abstract final class AppTypography {
 
   static TextStyle? metricValue(BuildContext context) =>
       Theme.of(context).textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.5,
-            fontFeatures: const [FontFeature.tabularFigures()],
-          );
+        fontWeight: FontWeight.w800,
+        letterSpacing: -0.5,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      );
 
   static TextStyle? metricLabel(BuildContext context) =>
       Theme.of(context).textTheme.labelMedium?.copyWith(

@@ -100,7 +100,8 @@ class BulkSelectionBar extends StatelessWidget {
                       ),
                       FilledButton.tonalIcon(
                         onPressed: isBusy ? null : onBulkDownloadPdf,
-                        icon: const Icon(Icons.picture_as_pdf_outlined, size: 17),
+                        icon:
+                            const Icon(Icons.picture_as_pdf_outlined, size: 17),
                         label: const Text('Bulk PDF'),
                       ),
                       FilledButton.icon(
@@ -109,7 +110,8 @@ class BulkSelectionBar extends StatelessWidget {
                           foregroundColor: Colors.white,
                         ),
                         onPressed: isBusy ? null : onBulkDelete,
-                        icon: const Icon(Icons.delete_outline_rounded, size: 17),
+                        icon:
+                            const Icon(Icons.delete_outline_rounded, size: 17),
                         label: const Text('Bulk Delete'),
                       ),
                     ],
